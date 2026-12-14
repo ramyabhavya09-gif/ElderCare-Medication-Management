@@ -1,0 +1,330 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6fb;
+    color: #243447;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #173b62;
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #cbd8e7;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: white;
+    text-align: left;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2f6596;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #718096;
+}
+
+#today-date {
+    color: #52657b;
+    font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #23649c;
+    font-size: 28px;
+}
+
+/* PANELS */
+
+.panel {
+    margin-bottom: 22px;
+    overflow-x: auto;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d3dce6;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+/* TIME AND AM/PM */
+
+.time-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.time-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.time-group select {
+    width: 100px;
+}
+
+/* BUTTONS */
+
+button[type="submit"],
+.panel > button {
+    background: #23649c;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover,
+.panel > button:hover {
+    background: #174c7a;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e6edf4;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #edf4fa;
+    color: #244d70;
+}
+
+/* ACTION BUTTONS */
+
+.action-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.done {
+    background: #23834a;
+}
+
+.missed,
+.delete {
+    background: #d9534f;
+}
+
+/* STATUS */
+
+.status {
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 12px;
+    background: #eaf1f8;
+}
+
+.status.Administered {
+    color: #168347;
+    background: #e5f7ec;
+}
+
+.status.Missed {
+    color: #c0392b;
+    background: #fdebea;
+}
+
+.status.Pending {
+    color: #956300;
+    background: #fff4d7;
+}
+
+.empty {
+    color: #7b8794;
+    padding: 15px 0;
+}
+
+/* HISTORY */
+
+#history-date {
+    max-width: 220px;
+    margin: 15px 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    .sidebar,
+    button,
+    input,
+    select {
+        display: none !important;
+    }
+
+    .main {
+        padding: 0;
+    }
+
+    .panel,
+    .stat-card {
+        box-shadow: none;
+    }
+}

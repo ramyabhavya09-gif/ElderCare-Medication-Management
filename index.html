@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare - Medication Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>💊 ElderCare</h2>
+        <p class="subtitle">Medication Management</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="residents">Residents</button>
+            <button class="nav-btn" data-page="medicines">Medicines</button>
+            <button class="nav-btn" data-page="schedule">Medicine Schedule</button>
+            <button class="nav-btn" data-page="history">History</button>
+            <button class="nav-btn" data-page="reports">Reports</button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Old-Age Home Medication Management System</p>
+            </div>
+            <span id="today-date"></span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Residents</h3>
+                    <h2 id="total-residents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Medicines</h3>
+                    <h2 id="total-medicines">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Administered Today</h3>
+                    <h2 id="administered-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Missed Today</h3>
+                    <h2 id="missed-count">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h2>Today's Medicine Schedule</h2>
+                <div id="dashboard-schedule"></div>
+            </div>
+
+        </section>
+
+        <!-- RESIDENTS -->
+        <section id="residents" class="page">
+
+            <div class="panel">
+                <h2>Add Resident</h2>
+
+                <form id="resident-form" class="form-grid">
+
+                    <input id="resident-name"
+                        placeholder="Resident Name" required>
+
+                    <input id="resident-age"
+                        type="number" placeholder="Age"
+                        min="1" max="120" required>
+
+                    <select id="resident-gender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+
+                    <input id="resident-room"
+                        placeholder="Room Number" required>
+
+                    <input id="resident-contact"
+                        placeholder="Contact Number">
+
+                    <button type="submit">Add Resident</button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Resident Details</h2>
+                <div id="resident-list"></div>
+            </div>
+
+        </section>
+
+        <!-- MEDICINES -->
+        <section id="medicines" class="page">
+
+            <div class="panel">
+
+                <h2>Add Medicine</h2>
+
+                <form id="medicine-form" class="form-grid">
+
+                    <select id="medicine-resident" required>
+                        <option value="">Select Resident</option>
+                    </select>
+
+                    <input id="medicine-name"
+                        placeholder="Medicine Name" required>
+
+                    <input id="medicine-dosage"
+                        placeholder="Dosage (e.g. 1 tablet)" required>
+
+                    <select id="medicine-frequency" required>
+                        <option value="">Select Frequency</option>
+                        <option>Once daily</option>
+                        <option>Twice daily</option>
+                        <option>Three times daily</option>
+                        <option>As prescribed</option>
+                    </select>
+
+                    <!-- TIME AND AM/PM -->
+                    <div class="time-group">
+
+                        <input id="medicine-time"
+                            type="text"
+                            placeholder="HH:MM"
+                            pattern="(0?[1-9]|1[0-2]):[0-5][0-9]"
+                            title="Enter time such as 09:30"
+                            required>
+
+                        <select id="medicine-period" required>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+
+                    </div>
+
+                    <input id="medicine-start"
+                        type="date" required>
+
+                    <input id="medicine-end"
+                        type="date" required>
+
+                    <button type="submit">Add Medicine</button>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Medicine Details</h2>
+                <div id="medicine-list"></div>
+            </div>
+
+        </section>
+
+        <!-- SCHEDULE -->
+        <section id="schedule" class="page">
+
+            <div class="panel">
+                <h2>Today's Medicine Schedule</h2>
+                <div id="schedule-list"></div>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section id="history" class="page">
+
+            <div class="panel">
+
+                <h2>Administration History</h2>
+
+                <label for="history-date">Filter by date:</label>
+
+                <input type="date" id="history-date">
+
+                <div id="history-list"></div>
+
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page">
+
+            <div class="panel">
+
+                <h2>Daily Medicine Report</h2>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Scheduled</h3>
+                        <h2 id="report-total">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Administered</h3>
+                        <h2 id="report-administered">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Missed</h3>
+                        <h2 id="report-missed">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending</h3>
+                        <h2 id="report-pending">0</h2>
+                    </div>
+
+                </div>
+
+                <button onclick="window.print()">Print Report</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
